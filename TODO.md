@@ -1,0 +1,2 @@
+- [x] Add modal styles to css/style.css
+- [x] Update initCharacters in js/animations.js to use modal for character descriptions

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cars Movie Promo - Car Customizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        #customizer {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        #car-preview {
+            width: 300px;
+            height: 150px;
+            margin: 1rem auto;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+        }
+        label {
+            display: block;
+            margin: 0.5rem 0 0.2rem;
+            font-weight: bold;
+        }
+        select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Car Customizer</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="characters.html">Characters</a>
+            <a href="gallery.html">Car Customizer</a>
+        </nav>
+    </header>
+    <main>
+        <div id="customizer">
+            <div id="car-preview"></div>
+            <label for="color-select">Choose Color:</label>
+            <select id="color-select">
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="yellow">Yellow</option>
+            </select>
+            <label for="wheel-select">Choose Wheels:</label>
+            <select id="wheel-select">
+                <option value="classic">Classic</option>
+                <option value="sport">Sport</option>
+                <option value="offroad">Offroad</option>
+            </select>
+            <label for="decal-select">Choose Decal:</label>
+            <select id="decal-select">
+                <option value="none">None</option>
+                <option value="flames">Flames</option>
+                <option value="stripes">Stripes</option>
+                <option value="stars">Stars</option>
+            </select>
+            <button id="reset-btn">Reset</button>
+        </div>
+    </main>
+    <script>
+        const carPreview = document.getElementById('car-preview');
+        const colorSelect = document.getElementById('color-select');
+        const wheelSelect = document.getElementById('wheel-select');
+        const decalSelect = document.getElementById('decal-select');
+        const resetBtn = document.getElementById('reset-btn');
+
+        const carBaseImages = {
+            red: 'https://i.imgur.com/1X9QZbP.png',
+            blue: 'https://i.imgur.com/3X9QZbP.png',
+            green: 'https://i.imgur.com/4X9QZbP.png',
+            yellow: 'https://i.imgur.com/5X9QZbP.png'
+        };
+
+        const wheelImages = {
+            classic: 'https://i.imgur.com/classic-wheel.png',
+            sport: 'https://i.imgur.com/sport-wheel.png',
+            offroad: 'https://i.imgur.com/offroad-wheel.png'
+        };
+
+        const decalImages = {
+            none: '',
+            flames: 'https://i.imgur.com/flames-decal.png',
+            stripes: 'https://i.imgur.com/stripes-decal.png',
+            stars: 'https://i.imgur.com/stars-decal.png'
+        };
+
+        function updateCarPreview() {
+            const color = colorSelect.value;
+            const wheel = wheelSelect.value;
+            const decal = decalSelect.value;
+
+            // For simplicity, just show base color image with decal overlay as background images
+            let baseImage = carBaseImages[color] || carBaseImages.red;
+            let decalImage = decalImages[decal] || '';
+
+            carPreview.style.backgroundImage = decalImage
+                ? `url(${baseImage}), url(${decalImage})`
+                : `url(${baseImage})`;
+        }
+
+        colorSelect.addEventListener('change', updateCarPreview);
+        wheelSelect.addEventListener('change', updateCarPreview);
+        decalSelect.addEventListener('change', updateCarPreview);
+
+        resetBtn.addEventListener('click', () => {
+            colorSelect.value = 'red';
+            wheelSelect.value = 'classic';
+            decalSelect.value = 'none';
+            updateCarPreview();
+        });
+
+        // Initialize preview
+        updateCarPreview();
+    </script>
+</body>
+</html>

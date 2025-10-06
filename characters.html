@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars Movie Promo - Characters</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Cars Characters</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="characters.html">Characters</a>
+            <a href="gallery.html">Gallery</a>
+        </nav>
+    </header>
+    <main>
+        <div id="characters-grid">
+            <div class="character" data-name="Lightning McQueen">
+                <img src="https://sneg.top/uploads/posts/2023-06/1687987122_sneg-top-p-tachki-ava-multik-krasivo-9.jpg" alt="Lightning McQueen" />
+                <p>Lightning McQueen</p>
+            </div>
+            <div class="character" data-name="Mater">
+                <img src="https://avatars.mds.yandex.net/i?id=1c29177cf1620da0a37576dd175d7230_l-16397087-images-thumbs&n=13" alt="Mater" />
+                <p>Mater</p>
+            </div>
+            <div class="character" data-name="Sally">
+                <img src="https://wallpapers.com/images/hd/disney-cars-1920-x-1080-background-dlrvim3pq2x3wz6v.jpg" alt="Sally" />
+                <p>Sally</p>
+            </div>
+            <div class="character" data-name="Doc Hudson">
+                <img src="https://avatars.mds.yandex.net/i?id=d6a35e6067509a97256c1b6e889bb0c4_l-5214808-images-thumbs&n=13" alt="Doc Hudson" />
+                <p>Doc Hudson</p>
+            </div>
+            <div class="character" data-name="Ramone">
+                <img src="https://distribution.faceit-cdn.net/images/ca27b789-80c5-4b44-9e0c-4cc7af538cb2.jpeg" alt="Ramone" />
+                <p>Ramone</p>
+            </div>
+            <div class="character" data-name="Flo">
+                <img src="https://i.pinimg.com/474x/37/ec/9f/37ec9f69c07943105003ef8bd242e763.jpg" alt="Flo" />
+                <p>Flo</p>
+            </div>
+        </div>
+        <div id="character-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span id="modal-close" class="close">&times;</span>
+                <img id="desc-img" src="" alt="" style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem;">
+                <h2 id="desc-name"></h2>
+                <p id="desc-text"></p>
+            </div>
+        </div>
+        <p>Click on a character to make them bounce. Use arrow keys to navigate and Enter to animate.</p>
+    </main>
+    <script src="js/animations.js"></script>
+</body>
+</html>
